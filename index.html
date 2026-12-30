@@ -63,9 +63,9 @@ let H=640,E=0,D1=0,D2=0,CY=298,CB=638,SG=0;
 S.innerHTML='<g id="bg"></g><g id="d"></g><g id="ghost" pointer-events="none"></g>';
 function layout(){
  if(!innerWidth||!innerHeight)return;
- H=Math.max(640,Math.min(960,Math.round(400*innerHeight/innerWidth)));E=H-640;D1=Math.round(E*.15);D2=Math.min(40,Math.round(E*.21)-12);
+ H=Math.max(690,Math.min(960,Math.round(400*innerHeight/innerWidth)));E=H-640;D1=Math.round(E*.15);D2=Math.min(40,Math.round(E*.21)-12);
  S.setAttribute('viewBox','0 0 400 '+H);
- CY=310+D2;SG=Math.min(90,Math.round(E*.57));const CT=CY+91;CB=H-SG-(SG?0:2);
+ CY=310+D2;SG=Math.max(40,Math.min(90,Math.round(E*.57)));const CT=CY+91;CB=H-SG;
  const x=CB-CT-248,r1=CT+38+x*.4,r2=r1+124+x*.5;
  POTS.forEach((p,i)=>{p[1]=i<2?r1:r2;p[2]=.94*Math.min(1.15,1+Math.max(0,x)/600)});
  for(const k in SRC)SRC[k][1]=CY+8;
