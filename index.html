@@ -59,36 +59,38 @@ function bowl(o){
  return w}
 function bar(x,y,w,r,c){return `<rect x="${x}" y="${y}" width="${w}" height="7" rx="3.5" fill="#fff"/><rect x="${x}" y="${y}" width="${Math.max(0,w*r)}" height="7" rx="3.5" fill="${c}"/>`}
 const G=(id,a,b,h)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${h?1:0}" y2="${h?0:1}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
-let H=640,E=0,D1=0,D2=0;
+let H=640,E=0,D1=0,D2=0,CY=298,CB=638,SG=0;
 S.innerHTML='<g id="bg"></g><g id="d"></g><g id="ghost" pointer-events="none"></g>';
 function layout(){
  if(!innerWidth||!innerHeight)return;
- H=Math.max(640,Math.min(960,Math.round(400*innerHeight/innerWidth)));E=H-640;D1=Math.round(E*.15);D2=Math.round(E*.35);
+ H=Math.max(640,Math.min(960,Math.round(400*innerHeight/innerWidth)));E=H-640;D1=Math.round(E*.15);D2=Math.min(40,Math.round(E*.21)-12);
  S.setAttribute('viewBox','0 0 400 '+H);
- const x=E-D2,s=1+Math.min(.22,x/400),r1=302+D2+40*s+x*.25,r2=r1+116*s+x*.4;
- POTS.forEach((p,i)=>{p[1]=i<2?r1:r2;p[2]=.94*s});
- for(const k in SRC)SRC[k][1]=559+E;
+ CY=310+D2;SG=Math.min(90,Math.round(E*.57));const CT=CY+91;CB=H-SG-(SG?0:2);
+ const x=CB-CT-248,r1=CT+38+x*.4,r2=r1+124+x*.5;
+ POTS.forEach((p,i)=>{p[1]=i<2?r1:r2;p[2]=.94*Math.min(1.15,1+Math.max(0,x)/600)});
+ for(const k in SRC)SRC[k][1]=CY+8;
  let bg=`<defs>${G('gold','#ffe04d','#e6a100',1)}<clipPath id="mouth"><ellipse cy="-18" rx="43" ry="13"/></clipPath></defs><rect width="400" height="${H}" fill="#fbfaf4"/>`;
  for(let x=0;x<=400;x+=28)bg+=`<path d="M${x} ${56+D1}V${H}" stroke="#dde5df" stroke-width="1.5"/>`;
  for(let y=56+D1;y<H;y+=28)bg+=`<path d="M0 ${y}H400" stroke="#dde5df" stroke-width="1.5"/>`;
  bg+=`<rect width="400" height="${54+D1}" fill="#d63a2f"/><path d="M0 ${57+D1}H400" stroke="#ffd23f" stroke-width="6"/><text x="200" y="${38+D1*.6}" style="font-size:30px;fill:#ffd23f;stroke:#7a140e;stroke-width:6;paint-order:stroke">또리의 라면가게</text>`;
  const box=(x,y,w,h,f,st)=>`<rect x="${x}" y="${y+4}" width="${w}" height="${h}" rx="12" fill="#14402f"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f}" stroke="${st}" stroke-width="3"/>`;
- bg+=box(8,64+D1,384,34,'#1f5c43','#e3f2e6')+`<path d="M180 ${71+D1}v20M336 ${71+D1}v20" stroke="#5c8f78" stroke-width="2"/>`;
+ bg+=box(8,64+D1,384,34,'#1f5c43','#e3f2e6')+`<path d="M180 ${71+D1}v20M328 ${71+D1}v20" stroke="#5c8f78" stroke-width="2"/>`;
  // 조리대
- bg+=`<rect x="4" y="${302+D2}" width="392" height="${248+E-D2}" rx="14" fill="#cfd8dc" stroke="#8c969c" stroke-width="3"/>`;
+ bg+=`<rect x="4" y="${CY+91}" width="392" height="${CB-CY-91}" rx="14" fill="#cfd8dc" stroke="#8c969c" stroke-width="3"/>`;
  // 나무 수납장
- bg+=`<rect x="2" y="${551+E}" width="396" height="87" rx="9" fill="#a86b35" stroke="#6b3f1c" stroke-width="3"/>`;
- for(const k in SRC){const[x,y,w,h]=SRC[k];bg+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#6b4226" stroke="#4a2a12" stroke-width="2.5"/><path d="M${x+3} ${y+5}h${w-6}" stroke="#52301a" stroke-width="6"/>`}
- [soup(-9,0,-10)+soup(9,3,8),buldak(-9,0,-10)+buldak(9,3,8),block3d(0,0),shell(-20,0)+shell(0,0)+shell(20,0),bigOnion(-1,0)].forEach((a,i)=>{bg+=`<g transform="translate(${46+i*76},${590+E})">${a}</g>`});
- for(const k in SRC){const[x,y,w]=SRC[k];bg+=`<rect x="${x-1}" y="${y+58}" width="${w+2}" height="17" rx="4" fill="#c98f52" stroke="#6b3f1c" stroke-width="2.5"/><rect x="${x+w/2-11}" y="${y+64}" width="22" height="5" rx="2.5" fill="#ffe2ae"/>`}
+ bg+=`<rect x="2" y="${CY}" width="396" height="87" rx="9" fill="#f3e7cf" stroke="#8f7346" stroke-width="3"/>`;
+ for(const k in SRC){const[x,y,w,h]=SRC[k];bg+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${k==='egg'?'#b39a6e':'#d9c7a3'}" stroke="#8f7346" stroke-width="2.5"/><path d="M${x+3} ${y+5}h${w-6}" stroke="${k==='egg'?'#9c845b':'#c7b38c'}" stroke-width="6"/>`}
+ [soup(-9,0,-10)+soup(9,3,8),buldak(-9,0,-10)+buldak(9,3,8),block3d(0,0),shell(-20,0)+shell(0,0)+shell(20,0),bigOnion(-1,0)].forEach((a,i)=>{bg+=`<g transform="translate(${46+i*76},${CY+39})">${a}</g>`});
+ for(const k in SRC){const[x,y,w]=SRC[k];bg+=`<rect x="${x-1}" y="${y+58}" width="${w+2}" height="17" rx="4" fill="#fffaf0" stroke="#8f7346" stroke-width="2.5"/><rect x="${x+w/2-11}" y="${y+64}" width="22" height="5" rx="2.5" fill="#b59a6a"/>`}
  
+ if(SG>=40)bg+=`<rect x="4" y="${CB+4}" width="392" height="${SG+8}" rx="12" fill="#9aa5ab" stroke="#5d676d" stroke-width="3"/><path d="M12 ${CB+12}H388" stroke="#e6ecef" stroke-width="3" stroke-linecap="round"/>`;
  $('bg').innerHTML=bg}
 layout();
 let wrong=0,joy=0,beat=0,combo=0,topCombo=0,bowls=0,pots,run=false,el=0,money,spare,order,wait,pop='',popT=0,drag=null,last=performance.now(),best=0;
 try{best=+localStorage.getItem('ddoryShopBestBowl')||0}catch(e){}
 const DUR=90.4,newPot=()=>({s:'off',t:0,soup:0,noodle:0,egg:0,onion:0});
 const level=()=>Math.min(5,1+Math.floor(el/18));
-function newOrder(){const L=level(),R=(a,b)=>a+(Math.random()*(b-a+1)|0),kinds=[1,2,R(2,3),3,4][L-1],top=L<3?1:2,maxN=2,cap=[2,3,4,4,5][L-1];
+function newOrder(){const L=level(),R=(a,b)=>a+(Math.random()*(b-a+1)|0),kinds=[1,2,R(2,3),3,4][L-1],top=L<3?1:2,maxN=2,cap=[2,3,4,4,4][L-1];
  const items=[],seen=new Set();let total=0;
  for(let g=0;items.length<kinds&&g<200;g++){const it={type:L>=3&&Math.random()<.35?'buldak':'soup',egg:R(0,top),onion:R(0,top),done:false},k=it.type+it.egg+it.onion;if(seen.has(k))continue;seen.add(k);items.push(it)}
  if(L===3&&!items.some(i=>i.type==='buldak'))items[0].type='buldak';
@@ -98,17 +100,18 @@ const say=t=>{pop=t;popT=1.6};
 function reset(){pots=POTS.map(newPot);el=0;money=0;spare=3;order=null;wait=.5;combo=topCombo=bowls=0;joy=beat=wrong=0;bstop();drag=null;$('ghost').innerHTML=''}
 function draw(){
  let h=`<g transform="translate(0,${D1})">`;
- for(let i=0;i<3;i++)h+=`<g transform="translate(${254+i*29},81) scale(.23)" opacity="${i<spare?1:.18}">${potArt(newPot())}</g>`;
+ for(let i=0;i<3;i++)h+=`<g transform="translate(${227+i*29},81) scale(.23)" opacity="${i<spare?1:.18}">${potArt(newPot())}</g>`;
  const remain=(Math.max(0,Math.ceil((DUR-el)*10-1e-6))/10).toFixed(1),hurry=DUR-el<=10,tc=hurry?(Math.floor(el*3)%2?'#e53935':'#ff8a80'):'#43a047';
- h+=`<text x="44" y="86" style="fill:#e3f2e6;font-size:14px">🍜 그릇</text><text x="162" y="90" style="fill:#fff;font-size:23px;text-anchor:end">${bowls}</text><text x="210" y="86" style="fill:#e3f2e6;font-size:13px">목숨</text>
+ h+=`<text x="94" y="89" style="fill:#e3f2e6;font-size:15px">🍜 <tspan style="fill:#fff;font-size:23px" dx="6">${bowls}</tspan><tspan dx="7">그릇</tspan></text>
  <text x="103" y="127" style="font-size:18px">⏰</text><rect x="122" y="115" width="140" height="11" rx="5.5" fill="#dfe8e2"/><rect x="122" y="115" width="${140*Math.max(0,1-el/DUR)}" height="11" rx="5.5" fill="${tc}"/><text x="293" y="128" style="font-size:20px;fill:${hurry?'#e53935':'#1f5c43'}">${remain}</text>
- <g id="mute"><text x="364" y="88" style="font-size:19px">${muted?'🔇':'🔊'}</text></g></g>`;
+ <g id="mute"><g transform="translate(358,81) scale(.78)"><circle r="14" fill="${muted?'#dfe3e1':'#ffd23f'}" stroke="#fff" stroke-width="2"/><path d="M-9-4h4l6-5v18l-6-5h-4z" fill="#14402f"/>${muted?'<path d="M3-4l7 8M10-4l-7 8" stroke="#e53935" stroke-width="2.6" stroke-linecap="round"/>':'<path d="M4-4q3 4 0 8M7-7q6 7 0 14" fill="none" stroke="#14402f" stroke-width="2.2" stroke-linecap="round"/>'}</g></g></g>`;
  pots.forEach((p,i)=>{const[x,y,k]=POTS[i];
   h+=`<g transform="translate(${x},${y}) scale(${k})" opacity="${drag&&drag.pot===i?.35:1}">${potArt(p)}</g>`;
   const L={off:'눌러서 물 받기',fill:'물 받는 중',heat:'끓이는 중…',boil:!p.soup&&!p.noodle?'스프·면 넣기':!p.soup?'스프 넣기':'면 넣기',cook:'익는 중…',ready:'완성! 또리에게',burn:'눌러서 버리기'}[p.s];
-  h+=`<rect x="${x-48}" y="${y+53*k}" width="96" stroke="#8c969c" stroke-width="1" height="19" rx="9" fill="${p.s==='ready'?'#2e7d32':'#fff'}"/><text x="${x}" y="${y+53*k+14}" style="font-size:11.5px;fill:${p.s==='ready'?'#fff':'#1f5c43'}">${L}</text>`;
+  h+=`<rect x="${x-48}" y="${y+63*k}" width="96" stroke="#8c969c" stroke-width="1" height="19" rx="9" fill="${p.s==='ready'?'#2e7d32':'#fff'}"/><text x="${x}" y="${y+63*k+14}" style="font-size:11.5px;fill:${p.s==='ready'?'#fff':'#1f5c43'}">${L}</text>`;
   const b=p.s==='heat'?[p.t/HEAT,'#29b6f6']:p.s==='cook'?[p.t/cookTime(p),'#ff9800']:p.s==='ready'&&!tut?[1-p.t/hold(),'#43a047']:null;
-  if(b)h+=bar(x-40,y+53*k+22,80,b[0],b[1])});
+  if(b)h+=bar(x-40,y+63*k+22,80,b[0],b[1])});
+ if(SG>=40){const s=Math.min(1,SG/72);pots.forEach((p,i)=>{const on=p.s!=='off';h+=`<g transform="translate(${74+i*84},${CB+SG*.64}) scale(${s})"><circle r="22" fill="#d7dde0" stroke="#5d676d" stroke-width="3"/><g transform="rotate(${on?90:0})"><circle r="15" fill="#37323a"/><rect x="-4" y="-17" width="8" height="34" rx="4" fill="#55505c" stroke="#201d24" stroke-width="2"/><circle cy="-10" r="2.5" fill="#fff"/></g><circle cy="-27" r="2" fill="#5d676d"/><circle cx="29" r="4" fill="${on?'#ff5a36':'#7c858a'}"/></g>`})}
  // 또리 (주문자)
  h+=`<g transform="translate(0,${D2})">`;
  h+=`<g transform="translate(348,160) scale(.82)"><path d="M-32 126v-36h64v36z" fill="#dc524c" stroke="#8c2a22" stroke-width="4"/><svg x="-50" y="0" width="100" height="96" viewBox="0 0 275 263"><image href="${FACE}" width="275" height="389"/>${joy>0?'<path d="M49 168h80v50H49zM152 168h78v50h-78z" fill="#fff"/><path d="M63.4 183.8h10.6v10.9h-10.6zM74.0 172.6h21.8v10.9h-21.8zM95.8 183.8h21.8v10.9h-21.8zM117.6 195.0h10.6v10.9h-10.6zM150.0 195.0h10.6v10.9h-10.6zM160.6 183.8h21.8v10.9h-21.8zM182.4 172.6h21.8v10.9h-21.8zM204.2 183.8h10.6v10.9h-10.6z" fill="#3c1e0f" shape-rendering="crispEdges"/>':''}</svg><ellipse cy="145" rx="56" ry="27" fill="#14402f"/><ellipse cy="138" rx="62" ry="31" fill="#2f8a5f" stroke="#14402f" stroke-width="3"/>${Array.from({length:18},(_,n)=>{const a=n*Math.PI/9;return `<circle cx="${(54*Math.cos(a)).toFixed(1)}" cy="${(138+26*Math.sin(a)).toFixed(1)}" r="${n%2?1.6:3}" fill="${n%2?'#ffd23f':'#fff'}"/>`}).join('')}<ellipse cy="138" rx="47" ry="21.5" fill="#fffdf3" stroke="#e3f2e6" stroke-width="3"/><ellipse cy="139" rx="35" ry="14.5" fill="#f4faf6" stroke="#2f8a5f" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M-38 133q6-11 24-15" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>${[-28,28].map(x=>`<circle cx="${x}" cy="118" r="13" fill="#fff" stroke="#3a2416" stroke-width="4"/>`).join('')}</g>`;
@@ -149,8 +152,8 @@ function bubble(d){const n=pots.filter(p=>['boil','cook','ready'].includes(p.s))
  if(burst<=0){if((rest-=d)>0)return;burst=.7;rest=2.6+Math.random()*2;bt=0}
  burst-=d;if((bt-=d)>0)return;bt=.07+Math.random()*.09;const f=180+Math.random()*260;tone(f,f*2.2,.07,.08)}
 const hold=()=>Math.max(7,11-level());
-const gameOver=()=>[[392,.0,.22],[330,.24,.22],[262,.48,.22],[196,.72,.8]].forEach(([f,k,len])=>tone(f,f*.97,len,.16,k+.35,'triangle'));
-function end(why){if(el<DUR)gameOver();bstop();run=false;drag=null;$('ghost').innerHTML='';if(bowls>best){best=bowls;try{localStorage.setItem('ddoryShopBestBowl',best)}catch(e){}}
+const gameOver=(off=0)=>[[392,.0,.22],[330,.24,.22],[262,.48,.22],[196,.72,.8]].forEach(([f,k,len])=>tone(f,f*.97,len,.16,k+off,'triangle'));
+function end(why){bstop();gameOver(el<DUR?.35:0);run=false;drag=null;$('ghost').innerHTML='';if(bowls>best){best=bowls;try{localStorage.setItem('ddoryShopBestBowl',best)}catch(e){}}
  tut=false;showResult(why)}
 let dl=null,card=null;
 try{window.claude?.use('downloads').then(x=>dl=x).catch(()=>{})}catch(e){}
@@ -265,7 +268,7 @@ S.addEventListener('pointerup',e=>{if(!drag||e.pointerId!==drag.id)return;const 
       if(!order)return say('또리가 아직 생각 중이에요');
    const it=order.items.find(o=>!o.done&&o.type===p.soup&&o.egg===p.egg&&o.onion===p.onion);
    if(p.s!=='ready')return say('다 끓은 뒤에 줄 수 있어요');
-   if(!it){combo=0;bowls=Math.max(0,bowls-1);pots[d.pot]=newPot();tone(220,140,.35,.14,0,'sawtooth');wrong=1;say('주문한 라면이 아니에요! -1그릇');draw();return}
+   if(!it){combo=0;bowls--;pots[d.pot]=newPot();tone(220,140,.35,.14,0,'sawtooth');wrong=1;say('주문한 라면이 아니에요! -1그릇');draw();return}
    if(--it.left<1)it.done=true;joy=.8;cheer();combo++;bowls++;topCombo=Math.max(topCombo,combo);
    pots[d.pot]=newPot();
    if(order.items.every(o=>o.done)){order=null;wait=0;say('주문 완성! +1그릇')}else say('냠냠! +1그릇');
